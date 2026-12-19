@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>かぞく</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="favicon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="かぞく">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffc93c">
+<style>
+html,body{margin:0;height:100%;background:#fff6e9;font-family:-apple-system,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;color:#2a1f33}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#fff6e9}
+#splash{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:16px;background:linear-gradient(#ffe27a,#ffb3cf);z-index:2;transition:opacity .4s}
+#splash img{width:140px;height:140px;border-radius:32px;box-shadow:0 8px 24px #0002;animation:hop 1s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-10px)}}
+#splash b{font-size:22px}
+#help{display:none;padding:28px;font-size:18px;line-height:1.7}
+#help a,#open a{color:#d6336c;font-weight:700}
+#open{position:fixed;left:0;right:0;bottom:16px;text-align:center;font-size:14px;z-index:3;display:none}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-512.png" alt=""><b>かぞくのホーム</b><span>よみこみ中…</span></div>
+<div id="help"><p>このページは、家族に送られた「入り口のリンク」から開いてね。</p></div>
+<div id="open"><a id="openlink" href="#" target="_blank" rel="noopener">うまく出ないときは ここをタップ</a></div>
+<script>
+// 家族用のカギは、ページの中には書かず、リンクの「#」のうしろから読みます（このページを見ただけでは家族の画面は開けません）。
+var APP='https://script.google.com/macros/s/AKfycbzjbq7fxzSK4g15ftjbXqP5icaA0tJNAbHTOEJMymgKJ8UkQI5JKYHDY5qjl-MoZWw/exec';
+var m=location.hash.match(/k=([0-9a-f]{8,64})/);
+var k=m?m[1]:'';
+try{if(k)localStorage.setItem('kz:key',k);else k=localStorage.getItem('kz:key')||''}catch(e){}
+if(!k){document.getElementById('splash').style.display='none';document.getElementById('help').style.display='block'}
+else{
+  var url=APP+'?k='+encodeURIComponent(k);
+  document.getElementById('openlink').href=url;
+  var f=document.createElement('iframe');f.id='app';f.src=url;f.allow='autoplay; vibrate';f.title='かぞくのホーム';
+  f.addEventListener('load',function(){var s=document.getElementById('splash');s.style.opacity=0;setTimeout(function(){s.remove()},400)});
+  document.body.appendChild(f);
+  setTimeout(function(){document.getElementById('open').style.display='block'},12000);
+  setTimeout(function(){var o=document.getElementById('open');if(o)o.style.display='none'},20000);
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
