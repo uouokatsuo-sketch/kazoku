@@ -21,7 +21,7 @@ html,body{margin:0;height:100%;background:#fff6e9;font-family:-apple-system,"Hir
 #splash b{font-size:22px}
 #help{display:none;padding:28px;font-size:18px;line-height:1.7}
 #help a,#open a{color:#d6336c;font-weight:700}
-#open{position:fixed;left:0;right:0;bottom:16px;text-align:center;font-size:14px;z-index:3;display:none}
+#open{position:fixed;left:0;right:0;top:calc(16px + env(safe-area-inset-top));text-align:center;font-size:14px;z-index:3;display:none}
 </style>
 </head>
 <body>
@@ -36,12 +36,15 @@ var k=m?m[1]:'';
 try{if(k)localStorage.setItem('kz:key',k);else k=localStorage.getItem('kz:key')||''}catch(e){}
 if(!k){document.getElementById('splash').style.display='none';document.getElementById('help').style.display='block'}
 else{
-  var url=APP+'?k='+encodeURIComponent(k);
+  var me='';try{me=localStorage.getItem('kz:me')||''}catch(e){}
+  var url=APP+'?k='+encodeURIComponent(k)+(/^[a-z]{2,6}$/.test(me)?'&me='+me:'');
+  window.addEventListener('message',function(e){var d=e.data;if(!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin))return;if(d&&d.kz==='me'&&/^[a-z]{2,6}$/.test(d.me)){try{localStorage.setItem('kz:me',d.me)}catch(x){}}});
+  var loaded=false;
   document.getElementById('openlink').href=url;
   var f=document.createElement('iframe');f.id='app';f.src=url;f.allow='autoplay; vibrate';f.title='とちおクエスト';
-  f.addEventListener('load',function(){var s=document.getElementById('splash');s.style.opacity=0;setTimeout(function(){s.remove()},400)});
+  f.addEventListener('load',function(){loaded=true;var s=document.getElementById('splash');s.style.opacity=0;setTimeout(function(){s.remove()},400)});
   document.body.appendChild(f);
-  setTimeout(function(){document.getElementById('open').style.display='block'},12000);
+  setTimeout(function(){if(!loaded)document.getElementById('open').style.display='block'},12000);
   setTimeout(function(){var o=document.getElementById('open');if(o)o.style.display='none'},20000);
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
