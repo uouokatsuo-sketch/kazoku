@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>かぞく</title>
+<title>とちおクエスト</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?v=3">
-<link rel="icon" href="favicon.png?v=3">
+<link rel="apple-touch-icon" href="icon-180.png?v=4">
+<link rel="icon" href="favicon.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="かぞく">
+<meta name="apple-mobile-web-app-title" content="とちおクエスト">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#2b1a6b">
 <style>
@@ -25,7 +25,7 @@ html,body{margin:0;height:100%;background:#fff6e9;font-family:-apple-system,"Hir
 </style>
 </head>
 <body>
-<div id="splash"><img src="icon-512.png?v=3" alt=""><b>かぞくのホーム</b><span>よみこみ中…</span></div>
+<div id="splash"><img src="icon-512.png?v=4" alt=""><b>とちおクエスト</b><span>よみこみ中…</span></div>
 <div id="help"><p>このページは、家族に送られた「入り口のリンク」から開いてね。</p></div>
 <div id="open"><a id="openlink" href="#" target="_blank" rel="noopener">うまく出ないときは ここをタップ</a></div>
 <script>
@@ -38,7 +38,7 @@ if(!k){document.getElementById('splash').style.display='none';document.getElemen
 else{
   var url=APP+'?k='+encodeURIComponent(k);
   document.getElementById('openlink').href=url;
-  var f=document.createElement('iframe');f.id='app';f.src=url;f.allow='autoplay; vibrate';f.title='かぞくのホーム';
+  var f=document.createElement('iframe');f.id='app';f.src=url;f.allow='autoplay; vibrate';f.title='とちおクエスト';
   f.addEventListener('load',function(){var s=document.getElementById('splash');s.style.opacity=0;setTimeout(function(){s.remove()},400)});
   document.body.appendChild(f);
   setTimeout(function(){document.getElementById('open').style.display='block'},12000);
