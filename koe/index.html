@@ -48,7 +48,7 @@ main{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1f
 <button id="start" hidden><b>ここをタップ</b><span>タップすると、時間になったら<br>声でお知らせします</span></button>
 <script>
 // 予定も家族用のカギも、このページには書きません。カギはリンクの「#」のうしろから読み、予定は家族のGoogleからもらいます。
-var APP='https://script.google.com/macros/s/AKfycbzjbq7fxzSK4g15ftjbXqP5icaA0tJNAbHTOEJMymgKJ8UkQI5JKYHDY5qjl-MoZWw/exec';
+var APP='https://script.google.com/macros/s/AKfycbxfaJg8T-Asot2rFtW7rvMjwFbwQxHsO-1aw1PkExWBd-08TCgYcISSzRJDJEkxIIBtSQ/exec';
 var LATE=10*60000;      // 声を出せなかった予定は、10分以内なら後から知らせる
 var RELOAD=3*60000;     // 予定を読みなおす間かく
 var KEEP=60000;         // 知らせた言葉を画面に残す時間
@@ -58,7 +58,7 @@ function save(n,v){try{localStorage.setItem(n,v)}catch(e){}}
 var m=location.hash.match(/k=([0-9a-f]{8,64})/),key=m?m[1]:load('kz:key')||'';
 if(m)save('kz:key',key);
 
-var list=[],loadedAt=0,failing=false,audio=null,talking=false,current=null;
+var testing=false,list=[],loadedAt=0,failing=false,audio=null,talking=false,current=null;
 var done;try{done=JSON.parse(load('koe:done')||'{}')}catch(e){done={}}
 function id(x){return x.t+'|'+x.say}
 function finish(x){
@@ -132,6 +132,7 @@ function draw(){
     var li=document.createElement('li'),b=document.createElement('b');b.textContent=hm(x.t);li.appendChild(b);li.appendChild(document.createTextNode(x.say));$('later').appendChild(li);
   });
   var s=$('state');
+  if(testing){s.className='bad';s.textContent='10秒後に、声のテストをします';return}
   s.className=failing?'bad':'';
   s.textContent=failing?'カレンダーを読めません。Wi-Fiを見てね'+(loadedAt?'（'+hm(loadedAt)+' の予定で動いています）':''):loadedAt?hm(loadedAt)+' に予定を読みました':'';
 }
@@ -150,6 +151,11 @@ $('start').onclick=function(){
     tick();
   });
   awake();refresh();
+};
+// 時計をタップすると、10秒後に声のテスト（タップしていない時でも声が出るか確かめられる）
+$('clock').onclick=function(){
+  if(testing||!key)return;testing=true;draw();
+  setTimeout(function(){testing=false;if(!talking)announce({t:Date.now(),say:'これは、声のテストだよ。'})},10000);
 };
 document.addEventListener('visibilitychange',function(){if(!document.hidden){awake();refresh();tick()}});
 
